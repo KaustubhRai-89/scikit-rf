@@ -689,7 +689,8 @@ def unique_name(name: str, names: list, exclude: int = -1) -> str:
     unique_name : str
 
     """
-    if not has_duplicate_value(name, names, exclude):
+    others = [n for i, n in enumerate(names) if i != exclude]
+    if name not in others:
         return name
     else:
         if re.match(r"_\d\d", name[-3:]):
@@ -701,7 +702,7 @@ def unique_name(name: str, names: list, exclude: int = -1) -> str:
 
         for num in range(suffix, 100, 1):
             name = f"{name_base:s}_{num:02d}"
-            if not has_duplicate_value(name, names, exclude):
+            if name not in others:
                 break
     return name
 

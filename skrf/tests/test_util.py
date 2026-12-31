@@ -41,3 +41,10 @@ class HomoListTest(unittest.TestCase):
         with self.assertWarns(FutureWarning):
             match_idx = [idx for idx in range(len(self.h)) if self.h.startswith("a")]
             self.assertEqual(self.h[match_idx], "asdf")
+
+
+def test_unique_name_duplicate_of_first_item():
+    assert rf.util.unique_name('a', ['a', 'b']) == 'a_01'
+    assert rf.util.unique_name('a', ['a', 'a'], exclude=1) == 'a_01'
+    assert rf.util.unique_name('a_01', ['a_01']) == 'a_02'
+    assert rf.util.unique_name('a', ['a', 'b'], exclude=0) == 'a'
